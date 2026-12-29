@@ -1,0 +1,786 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> TANGERANGERS | Tangerang Youth Community </title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>   
+    :root {
+      --navy: #2e3e5d;
+      --white: #f4f1ea;
+      --cream: #eeeeee;
+      --teal: #258675;
+      --white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--navy);
+      background: var(--cream);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 8%;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #dedbd1;
+    }
+
+    .logo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+    }
+
+    .logo span {
+      color: var(--teal);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: var(--teal);
+    }
+
+    .hero {
+      padding: 85px 8%;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 50px;
+      align-items: center;
+      background: var(--cream);
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(45px, 6vw, 76px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      margin-bottom: 25px;
+    }
+
+    h1 span {
+      color: var(--teal);
+    }
+
+    .hero-text {
+      color: #687387;
+      line-height: 1.9;
+      max-width: 480px;
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 15px 25px;
+      background: var(--navy);
+      color: white;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: var(--teal);
+      transform: translateY(-3px);
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      border-radius: 3px;
+    }
+
+    .section {
+      padding: 90px 8%;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      margin-bottom: 20px;
+    }
+
+    .about {
+      background: var(--navy);
+      color: white;
+    }
+
+    .about-content {
+      max-width: 750px;
+      line-height: 1.9;
+      color: #d9dfeb;
+      font-size: 16px;
+    }
+
+    .about .section-heading {
+      color: white;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 40px;
+    }
+
+    .value-card {
+      background: white;
+      color: var(--navy);
+      padding: 30px;
+      border-top: 3px solid var(--teal);
+    }
+
+    .value-card h3 {
+      font-size: 19px;
+      margin-bottom: 12px;
+    }
+
+    .value-card p {
+      color: #687387;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .organization {
+      background: #ebe7dc;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 35px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      min-height: 180px;
+      border-bottom: 3px solid var(--teal);
+    }
+
+    .card h3 {
+      margin-bottom: 13px;
+      font-size: 19px;
+    }
+
+    .card p {
+      color: #687387;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .programs {
+      background: white;
+    }
+
+    .program-card {
+      padding: 28px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .program-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .program-card p {
+      color: #687387;
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .contact {
+      background: var(--teal);
+      color: white;
+      text-align: center;
+    }
+
+    .contact p {
+      margin: 15px auto 28px;
+      max-width: 500px;
+      line-height: 1.8;
+    }
+
+    .contact .button {
+      background: white;
+      color: var(--navy);
+    }
+
+    footer {
+      background: #1b2b49;
+      color: white;
+      padding: 25px 8%;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    @media(max-width: 750px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+      }
+
+      .hero-image {
+        height: 300px;
+      }
+
+      .values, .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 65px 7%;
+      }
+    }
+/* TEAM / STRUKTUR ORGANISASI */
+
+.team-intro {
+  color: #687387;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.team-card {
+  background: white;
+  overflow: hidden;
+  border-radius: 5px;
+  transition: 0.3s;
+  border: 1px solid #e5e5e5;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(38, 58, 96, 0.12);
+}
+
+.team-photo {
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: #dce1e8;
+}
+
+.team-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-info {
+  padding: 25px;
+  position: relative;
+}
+
+.division-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+
+.team-info h3 {
+  font-size: 20px;
+  margin-bottom: 7px;
+  color: #263A60;
+}
+
+.team-position {
+  display: inline-block;
+  color: #258675;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.team-info p {
+  color: #687387;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* RESPONSIVE */
+@media (max-width: 750px) {
+  .team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .team-photo {
+    height: 320px;
+  }
+}
+
+/* ORGANIZATION BOARD */
+
+.team-intro {
+  color: #687387;
+  line-height: 1.8;
+  max-width: 600px;
+  margin-bottom: 35px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+  align-items: start;
+}
+
+.board-card {
+  background: white;
+  border: 1px solid #e1e3e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.board-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 25px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.board-heading::-webkit-details-marker,
+.division-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.board-heading img {
+  width: 65px;
+  height: 65px;
+  object-fit: contain;
+}
+
+.board-label {
+  color: #258675;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.board-heading h3 {
+  color: #263A60;
+  font-size: 21px;
+  margin: 5px 0;
+}
+
+.board-heading p {
+  color: #687387;
+  font-size: 12px;
+}
+
+.arrow {
+  margin-left: auto;
+  font-size: 25px;
+  color: #258675;
+}
+
+.board-card[open] .arrow {
+  transform: rotate(45deg);
+}
+
+.board-content {
+  padding: 0 22px 22px;
+}
+
+.division-group {
+  border-top: 1px solid #e7e9ed;
+}
+
+.division-group summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 17px 5px;
+  cursor: pointer;
+  list-style: none;
+  color: #263A60;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.division-group summary img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+}
+
+.division-group summary > span:last-child {
+  margin-left: auto;
+  color: #258675;
+  font-size: 20px;
+}
+
+.division-group[open] .group-arrow {
+  transform: rotate(45deg);
+}
+
+.group-description {
+  color: #687387;
+  font-size: 13px;
+  margin: 0 5px 15px;
+}
+
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  padding: 5px 0 20px;
+}
+
+.member-card {
+  background: #f4f1e8;
+  padding: 12px;
+  border-radius: 6px;
+}
+
+.member-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.member-card h4 {
+  color: #263A60;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.member-card p {
+  color: #258675;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.member-card small {
+  color: #687387;
+  line-height: 1.6;
+  font-size: 11px;
+  display: block;
+}
+
+@media(max-width: 750px) {
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .member-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* BOARD SELECTION */
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.board-card {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  background: white;
+  padding: 30px;
+  border: 1px solid #e3e5e9;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+.board-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(38, 58, 96, 0.12);
+}
+
+.board-card > img {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.board-info span {
+  color: #258675;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.board-info h3 {
+  color: #263A60;
+  font-size: 21px;
+  margin: 8px 0;
+}
+
+.board-info p {
+  color: #687387;
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.board-info strong {
+  color: #258675;
+  font-size: 12px;
+}
+
+@media(max-width: 750px) {
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Frame bulat logo Steering & Executing */
+.board-card img {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 10px;
+    box-sizing: border-box;
+}
+  </style>
+</head>
+
+<body>
+
+  <nav class="navbar">
+   <a href="#" class="logo">
+  <img src="IMAGE/logo - TangeRangers1.png" alt="Logo TangeRangers">
+  TangeRangers.</span>
+</a>
+
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#organization">Organization</a>
+      <a href="#programs">Programs</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div>
+      <div class="eyebrow">Youth Organization · Tangerang</div>
+
+      <h1>
+        Merangkul, Remaja
+        <span>Berkembang Tuk' Semua
+
+        </span>
+      </h1>
+
+      <p class="hero-text">
+        Ruang bagi remaja untuk bertumbuh, berkolaborasi,
+        dan mengambil peran dalam menciptakan perubahan
+          positif bagi lingkungan sekitarnya.
+      </p>
+
+      <a href="#about" class="button">Kenali Kami →</a>
+    </div>
+
+    <img
+      class="hero-image"
+      src="IMAGE/FOTO BERSAMA 1.jpeg"
+      alt="Ilustrasi kegiatan anak muda"
+    >
+  </section>
+
+  <section class="section about" id="about">
+    <div class="eyebrow">Who We Are</div>
+    <h2 class="section-heading">Tentang TangeRangers</h2>
+
+    <p class="about-content">
+      TangeRangers merupakan komunitas remaja di Tangerang
+      yang menjadi ruang untuk saling belajar, berkembang,
+      dan berkontribusi. Kami percaya bahwa setiap remaja
+      memiliki potensi untuk menjadi bagian dari perubahan.
+    </p>
+
+    <div class="values">
+      <div class="value-card">
+        <h3>Growth</h3>
+        <p>Mendorong proses belajar dan pengembangan potensi remaja.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Collaboration</h3>
+        <p>Membangun kerja sama dan ruang bertukar gagasan.</p>
+      </div>
+
+      <div class="value-card">
+        <h3>Impact</h3>
+        <p>Menghadirkan kontribusi positif bagi masyarakat.</p>
+      </div>
+    </div>
+  </section>
+
+<section class="section organization" id="organization">
+
+  <div class="eyebrow">Our Organization</div>
+
+  <h2 class="section-heading">
+    Meet Our Organization
+  </h2>
+
+  <p class="team-intro">
+    Mengenal struktur dan individu yang menjadi
+    bagian dari perjalanan TangeRangers.
+  </p>
+
+  <div class="board-grid">
+
+    <!-- STEERING BOARD -->
+    <a href="steering.html" class="board-card">
+      <img src="IMAGE/logo - steering.jpg"
+           alt="Steering Board">
+
+      <div class="board-info">
+        <h3>Steering Board</h3>
+        <p>Guidance, Legacy & Leadership</p>
+        <strong>Explore Board ↗</strong>
+      </div>
+    </a>
+
+    <!-- EXECUTING BOARD -->
+    <a href="executing.html" class="board-card">
+      <img src="IMAGE/logo - executing.jfif"
+           alt="Executing Board">
+
+      <div class="board-info">
+        <h3>Executing Board</h3>
+        <p>Management, Collaboration & Action</p>
+        <strong>Explore Board ↗</strong>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+
+
+  <section class="section programs" id="programs">
+    <div class="eyebrow">What We Do</div>
+    <h2 class="section-heading">Program & Kegiatan</h2>
+
+    <div class="cards">
+      <div class="program-card">
+        <h3>Youth Development</h3>
+        <p>Ruang pengembangan kapasitas dan potensi remaja.</p>
+      </div>
+
+      <div class="program-card">
+        <h3>Community Engagement</h3>
+        <p>Kolaborasi bersama masyarakat dan komunitas.</p>
+      </div>
+
+      <div class="program-card">
+        <h3>Social Initiatives</h3>
+        <p>Inisiatif sosial untuk mendorong perubahan positif.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="eyebrow">Get Connected</div>
+    <h2 class="section-heading">Mari Bertumbuh Bersama.</h2>
+
+    <p>
+      Ikuti perjalanan dan kegiatan TangeRangers
+      melalui media sosial kami.
+    </p>
+
+    <a
+      href="https://www.instagram.com/tangerangers.tng/"
+      target="_blank"
+      class="button"
+    >
+      Instagram TangeRangers ↗
+    </a>
+  </section>
+
+  <footer>
+    © 2026 TangeRangers. Merangkul Remaja, Berkembang untuk Semua.
+  </footer>
+
+</body>
+</html>

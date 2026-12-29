@@ -1,0 +1,750 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Executing Board | TangeRangers</title>
+
+  <!-- FONT WEBSITE UTAMA -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* COLOR PALETTE */
+    :root {
+      --navy: #2e3e5d;
+      --white: #f4f1ea;
+      --cream: #eeeeee;
+      --teal: #258675;
+      --pure-white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #dedbd1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--teal);
+    }
+
+    /* HERO */
+    .hero-board {
+      padding: 80px 8%;
+      text-align: center;
+      background: var(--navy);
+      color: var(--pure-white);
+    }
+
+    .hero-board img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero-board .eyebrow {
+      color: #72c5ae;
+    }
+
+    .hero-board h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 58px);
+      margin-bottom: 18px;
+    }
+
+    .hero-board p {
+      color: #d9dfeb;
+      max-width: 580px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* DIVISION SECTION */
+    .section {
+      padding: 70px 8%;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: #687387;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .division-section:nth-of-type(even) {
+      background: #ebe7dc;
+    }
+
+    /* DIVISION HEADER */
+    .division-heading {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 15px;
+    }
+
+    .division-heading img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+    }
+
+    .division-heading .eyebrow {
+      margin-bottom: 7px;
+    }
+
+    .division-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+    }
+
+    /* MEMBER GRID */
+    .member-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 30px;
+    }
+
+    .member-card {
+      background: var(--pure-white);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #e5e5e5;
+      transition: .3s;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(38,58,96,.10);
+    }
+
+    .member-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      background: #e2e5eb;
+      display: block;
+    }
+
+    .member-info {
+      padding: 22px;
+    }
+
+    .member-info h3 {
+      font-size: 18px;
+      margin-bottom: 7px;
+      color: var(--navy);
+    }
+
+    .member-info span {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .member-info p {
+      color: #687387;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 13px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1b2b49;
+      color: var(--pure-white);
+      padding: 25px 8%;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 750px) {
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navbar {
+        gap: 15px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .logo img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .back-link {
+        font-size: 11px;
+      }
+
+      .division-heading h2 {
+        font-size: 27px;
+      }
+    }
+    /* Logo Executing Board berbentuk lingkaran */
+.hero-board img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 10px;
+    box-sizing: border-box;
+}
+/* EXECUTING BOARD - LAYOUT */
+
+.division-section {
+    text-align: center;
+}
+
+.division-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.division-heading img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 2px;
+    border: 1px solid #e5e5e5;
+}
+}
+
+.division-heading h2,
+.division-heading p {
+    text-align: center;
+}
+
+/* Logo BPH */
+.bph-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 4px;
+    margin: 0 auto 20px;
+}
+
+/* Foto anggota berada di tengah */
+.member-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    margin: 30px auto;
+}
+
+.member-card {
+    width: 280px;
+    max-width: 100%;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.member-card img {
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+.member-info {
+    text-align: center;
+    padding: 18px 12px;
+}
+
+.member-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--navy);
+    font-size: 20px;
+    margin-bottom: 6px;
+}
+
+.member-info span {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}/* MERAPIKAN JARAK JUDUL DAN TEKS DIVISI */
+.division-section .division-heading {
+    margin-bottom: 5px !important;
+    gap: 8px !important;
+}
+
+.division-section .section-intro {
+    margin-top: 0 !important;
+    margin-bottom: 15px !important;
+    padding-top: 0 !important;
+}
+
+/* Jarak logo dengan judul */
+.division-section .division-heading img {
+    margin-bottom: 0 !important;
+}
+
+/* Jarak menuju foto anggota */
+.division-section .member-grid {
+    margin-top: 15px !important;
+}/* BPH - DUA FOTO BERDAMPINGAN */
+.bph-section .member-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 280px);
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+}
+
+.bph-section .member-card {
+    width: 100%;
+    max-width: 280px;
+    margin: 0;
+}
+
+@media (max-width: 650px) {
+    .bph-section .member-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <a href="index.html" class="logo">
+      <img src="IMAGE/logo - TangeRangers1.png" alt="Logo TangeRangers">
+      TangeRangers.
+    </a>
+
+    <a href="index.html" class="back-link">
+      ← Back to Home
+    </a>
+
+  </nav>
+
+
+  <!-- HERO EXECUTING BOARD -->
+  <header class="hero-board">
+
+    <img src="IMAGE/logo - executing.jfif"
+         alt="Logo Executing Board">
+
+    <div class="eyebrow">Our Organization</div>
+
+    <h1>Executing Board</h1>
+
+    <p>
+      Mengenal individu yang berperan dalam menjalankan,
+      mengelola, dan mengembangkan berbagai kegiatan
+      serta program TangeRangers.
+    </p>
+
+  </header>
+
+
+ 
+  <!-- BPH -->
+  <section class="section division-section bph-section">
+
+    <div class="division-heading">
+      <img src="IMAGE/logo - bph.png"
+           alt="Logo BPH">
+
+      <div>
+        <div class="eyebrow">Executive Management</div>
+        <h2>Badan Pengurus Harian</h2>
+      </div>
+    </div>
+
+    <p class="section-intro"> 
+      Mengelola koordinasi, tata kelola, dan keberlangsungan organisasi.
+    </p>
+
+    <div class="member-grid">
+
+      <!-- ANGGOTA BPH -->
+      <div class="member-card">
+        <img src="IMAGE/EXECUTING/BPH/FOTO - ARINA.png"
+             alt="Foto Ketua Umum">
+
+        <div class="member-info">
+          <h3>Arina Hilya El Husna</h3>
+          <span>Ketua Umum</span>
+           <p>
+            Memimpin arah organisasi, menetapkan kebijakan, dan mengoordinasikan seluruh kepengurusan.
+          </p>
+        </div>
+      </div>
+
+      <!-- ANGGOTA BPH -->
+      <div class="member-card">
+        <img src="IMAGE/EXECUTING/BPH/FOTO - REHAN.png"
+             alt="Foto anggota BPH">
+
+        <div class="member-info">
+          <h3>Rehan Fahrezi</h3>
+          <span>Wakil Ketua Umum</span>
+           <p>
+            Mendampingi kepemimpinan organisasi serta mengoordinasikan pelaksanaan tugas antarbidang.
+          </p>
+        </div>
+        
+      </div>
+
+      <!-- ANGGOTA BPH -->
+      <div class="member-card">
+        <img src="IMAGE/EXECUTING/BPH/FOTO - RHADITYA.png"
+             alt="Foto anggota BPH">
+
+        <div class="member-info">
+          <h3>Rhaditya Akbari</h3>
+          <span>Sekretaris</span>
+           <p>
+            Mengelola administrasi, dokumentasi, korespondensi, dan kebutuhan kesekretariatan organisasi.
+          </p>
+        </div>
+        
+      </div>
+
+      <!-- ANGGOTA BPH -->
+      <div class="member-card">
+        <img src="IMAGE/EXECUTING/BPH/FOTO - ESTHER.png"
+             alt="Foto anggota BPH">
+
+        <div class="member-info">
+          <h3>Esther Valencia Aldera</h3>
+          <span>Bendahara</span>
+           <p>
+            Mengelola keuangan, pencatatan transaksi, serta pelaporan anggaran organisasi.
+          </p>
+        </div>
+        
+      </div>
+
+    </div>
+  </section>
+
+  </section>
+
+
+  <!-- DIVISI SDM -->
+  <section class="section division-section bph-section">
+
+    <div class="division-heading">
+
+      <img src="IMAGE/logo - sdm.jpg"
+           alt="Logo Divisi SDM">
+
+      <div>
+        <div class="eyebrow">Human Resources</div>
+        <h2>Divisi SDM</h2>
+      </div>
+
+    </div>
+
+    <p class="section-intro">
+      Mengembangkan kapasitas anggota dan kualitas sumber daya manusia.
+    </p>
+
+    <div class="member-grid">
+
+      <div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - NURIL.png"
+             alt="Foto anggota SDM">
+
+        <div class="member-info">
+          <h3>Khalifah Nuril Azizah</h3>
+          <span>Kepala Divisi SDM</span>
+
+          <p>
+            Mengelola pengembangan anggota, pembinaan internal, dan peningkatan kapasitas sumber daya manusia.
+          </p>
+        </div>
+
+      </div>
+<div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - ALMER.png"
+             alt="Foto anggota SDM">
+
+        <div class="member-info">
+          <h3>M. Almer Bahtiar P.</h3>
+          <span>Wakil Kepala Divisi SDM</span>
+
+          <p>
+            Mendukung koordinasi program pengembangan anggota dan pelaksanaan administrasi divisi.
+        </div>
+
+      </div>
+      
+    </div>
+
+  </section>
+
+
+  <!-- DIVISI KOMINFO -->
+  <section class="section division-section bph-section">
+
+    <div class="division-heading">
+
+      <img src="IMAGE/logo - kominfo.jpg"
+           alt="Logo Divisi Kominfo">
+
+      <div>
+        <div class="eyebrow">Communication & Information</div>
+        <h2>Divisi Kominfo</h2>
+      </div>
+
+    </div>
+
+    <p class="section-intro">
+      Mengelola informasi, publikasi, dan identitas digital organisasi.
+    </p>
+
+    <div class="member-grid">
+
+      <div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - ZIAN.png"
+             alt="Foto anggota Kominfo">
+
+        <div class="member-info">
+          <h3>Ziezian Rizki Akbar</h3>
+          <span>Kepala Divisi Kominfo</span>
+
+          <p>
+            Mengelola strategi komunikasi digital, publikasi, dan pengembangan identitas media organisasi.
+          </p>
+        </div>
+
+      </div>
+<div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - SABRINA .png"
+             alt="Foto anggota Kominfo">
+
+        <div class="member-info">
+          <h3>Aisyah Nur Sabrina</h3>
+          <span> Wakil Kepala Divisi Kominfo</span>
+
+          <p>
+            Mengoordinasikan produksi konten, publikasi informasi, dan kebutuhan media organisasi.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- DIVISI HUMAS -->
+  <section class="section division-section bph-section">
+
+    <div class="division-heading">
+
+      <img src="IMAGE/logo - humas.jpg"
+           alt="Logo Divisi Humas">
+
+      <div>
+        <div class="eyebrow">Public Relations</div>
+        <h2>Divisi Humas</h2>
+      </div>
+
+    </div>
+
+    <p class="section-intro">
+      Membangun jejaring kemitraan dan hubungan kelembagaan.
+    </p>
+
+    <div class="member-grid">
+
+      <div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - INFINITY.png"
+             alt="Foto anggota Humas">
+
+        <div class="member-info">
+          <h3>Infinity Aksmala Dei</h3>
+          <span>Kepala Divisi Humas</span>
+
+          <p>
+            Mengembangkan hubungan eksternal, kemitraan strategis, dan jejaring kelembagaan.
+        </div>
+
+      </div>
+<div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - NADHIFA.png"
+             alt="Foto anggota Humas">
+
+        <div class="member-info">
+          <h3>Calysta Nadhifa Athirah</h3>
+          <span>Wakil Kepala Divisi Humas</span>
+
+          <p>
+            Mengelola komunikasi eksternal dan mendukung koordinasi hubungan kemitraan.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- DIVISI PROGRAM MANAGEMENT -->
+  <section class="section division-section bph-section">
+
+    <div class="division-heading">
+
+      <img src="IMAGE/logo - pm.jpg"
+           alt="Logo Program Management">
+
+      <div>
+        <div class="eyebrow">Program Development</div>
+        <h2>Program Management</h2>
+      </div>
+
+    </div>
+
+    <p class="section-intro">
+      Mengembangkan program dan inisiatif strategis organisasi.
+    </p>
+
+    <div class="member-grid">
+
+      <div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - DIMAS.png"
+             alt="Foto anggota Program Management">
+
+        <div class="member-info">
+          <h3>Dimas Ramadhan</h3>
+          <span>Kepala Divisi PM</span>
+
+          <p>
+            Mengelola perencanaan, pengembangan, dan pelaksanaan program strategis organisasi.
+          </p>
+        </div>
+
+      </div>
+ <div class="member-card">
+
+        <img src="IMAGE/EXECUTING/KADIV WAKADIV/FOTO - ALIFIAH.png"
+             alt="Foto anggota Program Management">
+
+        <div class="member-info">
+          <h3>Alifia Azzahra</h3>
+          <span>Wakil Kepala Divisi PM</span>
+
+          <p>
+            Mengoordinasikan persiapan kegiatan serta mendukung pengelolaan dan evaluasi program.
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 TangeRangers. Merangkul Remaja, Berkembang untuk Semua.
+  </footer>
+
+</body>
+</html>

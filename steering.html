@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Steering Board | TangeRangers</title>
+
+  <!-- FONT WEBSITE UTAMA -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;900&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* COLOR PALETTE */
+    :root {
+      --navy: #2e3e5d;
+      --white: #f4f1ea;
+      --cream: #eeeeee;
+      --teal: #258675;
+      --pure-white: #FFFFFF;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--navy);
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* NAVBAR - SAMA DENGAN INDEX */
+    .navbar {
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--cream);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid #dedbd1;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .logo img {
+      width: 45px;
+      height: 45px;
+      object-fit: contain;
+    }
+
+    .logo span {
+      color: var(--teal);
+    }
+
+    .back-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: var(--teal);
+    }
+
+    /* HERO BOARD */
+    .hero-board {
+      padding: 80px 8%;
+      text-align: center;
+      background: var(--navy);
+      color: var(--pure-white);
+    }
+
+    .hero-board img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .hero-board .eyebrow {
+      color: #72c5ae;
+    }
+
+    .hero-board h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 5vw, 58px);
+      margin-bottom: 18px;
+    }
+
+    .hero-board p {
+      color: #d9dfeb;
+      max-width: 580px;
+      margin: auto;
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    /* SECTION */
+    .section {
+      padding: 70px 8%;
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: #687387;
+      line-height: 1.8;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    /* MEMBER GRID */
+    .member-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+    margin: 35px auto;
+}
+
+.member-card {
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto;
+}
+    
+}
+
+@media (max-width: 900px) {
+    .member-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 550px) {
+    .member-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+    }
+
+    .member-card {
+      background: var(--pure-white);
+      border-radius: 5px;
+      overflow: hidden;
+      border: 1px solid #e5e5e5;
+      transition: .3s;
+      
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(38,58,96,.10);
+    }
+
+    .member-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      background: #e2e5eb;
+      display: block;
+    }
+
+    .member-info {
+      padding: 22px;
+    }
+
+    .member-info h3 {
+      font-size: 18px;
+      margin-bottom: 7px;
+      color: var(--navy);
+    }
+
+    .member-info span {
+      color: var(--teal);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .member-info p {
+      color: #687387;
+      font-size: 13px;
+      line-height: 1.8;
+      margin-top: 13px;
+    }
+
+    /* LUMINARY SECTION */
+    .luminary-section {
+      background: #ebe7dc;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1b2b49;
+      color: var(--pure-white);
+      padding: 25px 8%;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 750px) {
+      .member-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .navbar {
+        gap: 15px;
+      }
+    }
+
+    @media(max-width: 480px) {
+      .member-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        font-size: 19px;
+      }
+
+      .logo img {
+        width: 38px;
+        height: 38px;
+      }
+
+      .back-link {
+        font-size: 11px;
+      }
+    }
+    /* Logo Steering Board berbentuk lingkaran */
+.hero-board img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #FFFFFF;
+    padding: 10px;
+    box-sizing: border-box;
+}
+/* Judul section berada di tengah */
+.section {
+    text-align: center;
+}
+
+.section-heading,
+.section-intro,
+.section .eyebrow {
+    text-align: center;
+}
+
+/* Susunan foto anggota */
+.member-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1100px;
+    width: 100%;
+    margin: 35px auto;
+}
+
+.member-card {
+    flex: 0 1 calc(33.333% - 25px);
+    max-width: 330px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+    .member-card {
+        flex-basis: calc(50% - 25px);
+    }
+}
+
+@media (max-width: 550px) {
+    .member-card {
+        flex-basis: 100%;
+    }
+}
+
+/* Tablet: 2 foto berdampingan */
+@media (max-width: 900px) {
+    .member-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* HP: 1 foto per baris */
+@media (max-width: 550px) {
+    .member-grid {
+        grid-template-columns: 1fr;
+    }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+
+    <a href="index.html" class="logo">
+      <img src="IMAGE/logo - TangeRangers1.png" alt="Logo TangeRangers">
+      TangeRangers.
+    </a>
+
+    <a href="index.html" class="back-link">
+      ← Back to Home
+    </a>
+
+  </nav>
+
+
+  <!-- HERO BOARD -->
+  <header class="hero-board">
+
+    <img src="IMAGE/logo - steering.jpg"
+         alt="Logo Steering Board">
+
+    <div class="eyebrow">Our Organization</div>
+
+    <h1>Steering Board</h1>
+
+    <p>
+      Mengenal para individu yang menjadi bagian
+      dari perjalanan, warisan, dan arah TangeRangers.
+    </p>
+
+  </header>
+
+
+  <!-- FOUNDER - CO-FOUNDER -->
+  <section class="section">
+
+    <div class="eyebrow">	Strategic Leadership</div>
+
+    <h2 class="section-heading">
+    Leadership & Management Advisor
+    </h2>
+
+    <p class="section-intro">
+      Berpengalaman dalam kepemimpinan, pengelolaan organisasi, serta pengembangan strategi kelembagaan.
+    </p>
+
+
+<div class="member-card">
+
+        <img src="IMAGE/STEERING/FOTO - VICKO.png"
+             alt="Foto Founding Father">
+
+        <div class="member-info">
+          <h3>Johanes Vicko Manugara</h3>
+
+          <span>Founder</span>
+
+        </div>
+
+  </section>
+
+
+  <section class="section">
+
+    <div class="eyebrow">Financial Governance</div>
+    <h2 class="section-heading">Finance & Adminstration Advisor</h2>
+    <p class="section-intro">
+        Memiliki perhatian pada tata kelola keuangan, 
+        pengelolaan sumber daya, dan akuntabilitas organisasi.
+    </p>
+
+    <div class="member-grid">
+
+        <div class="member-card">
+            <img src="IMAGE/STEERING/FOTO - THORIQ.png" alt="Advisor 1">
+            <div class="member-info">
+                <h3>Muhammad Raihan Althoriq</h3>
+                <span>CO-FOUNDER</span>
+            </div>
+        </div>
+
+    </div>
+  </section>
+<section class="section">
+
+    <div class="eyebrow">Organizational Affairs</div>
+    <h2 class="section-heading">Adminstration Advisor</h2>
+    <p class="section-intro">
+        Berfokus pada tata kelola administrasi, pengarsipan, serta penguatan sistem kerja organisasi.
+    </p>
+
+    <div class="member-grid">
+
+        <div class="member-card">
+            <img src="IMAGE/STEERING/FOTO - RHEA.png" alt="Advisor 1">
+            <div class="member-info">
+                <h3>Rheaqueen Janette Elsyana</h3>
+                <span>LUMINARY RANGERS</span>
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+<section class="section">
+
+    <div class="eyebrow">	Creative Direction</div>
+    <h2 class="section-heading">Creative & Media Advisor</h2>
+    <p class="section-intro">
+       Berperan dalam pengembangan kreativitas, identitas visual, serta representasi media organisasi.
+
+    <div class="member-grid">
+
+        <div class="member-card">
+            <img src="IMAGE/STEERING/FOTO - RASYA.png" alt="Advisor 1">
+            <div class="member-info">
+                <h3>Rasya Fathir Rummi</h3>
+                <span>LUMINARY RANGERS</span>
+
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+  <section class="section">
+
+    <div class="eyebrow">	Public Relations</div>
+    <h2 class="section-heading">Communication Advisor</h2>
+    <p class="section-intro">
+        Memiliki kapabilitas dalam komunikasi publik, hubungan kelembagaan, 
+        dan pengembangan jejaring kolaborasi.
+    </p>
+
+    <div class="member-grid">
+
+        <div class="member-card">
+            <img src="IMAGE/STEERING/FOTO - ERMIN.png" alt="Advisor 1">
+            <div class="member-info">
+                <h3>Eminolda Ndruru</h3>
+                <p>Deskripsi singkat anggota.</p>
+            </div>
+        </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2026 TangeRangers. Merangkul Remaja, Berkembang untuk Semua.
+  </footer>
+
+</body>
+</html>
